@@ -1,0 +1,8 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+# written by the git hooks in tools/git-hooks: next launch resets the win-rate counter
+winrate_reset_pending
+# Epic Online Services (item 41): your keys stay local; plugin binaries are copied in, not committed
+eos_keys.cfg
+addons/epic-online-services-godot/bin/

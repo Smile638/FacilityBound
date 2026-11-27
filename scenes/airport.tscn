@@ -1,0 +1,1612 @@
+[gd_scene format=3 uid="uid://dqxdc3kye2yoi"]
+
+[ext_resource type="Script" uid="uid://cv7we7xynh2kg" path="res://scripts/props/airport.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/zone.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/low_cover.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/boarded_door.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard_door.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/exit.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/breaker.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hack_panel.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/power_lamp.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/workbench.tscn" id="p1"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/box_stack.tscn" id="p2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/office_cabinets.tscn" id="p3"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/luggage_cart.tscn" id="p4"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/crate_stack.tscn" id="p5"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/desk.tscn" id="p6"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/luggage_pile.tscn" id="p7"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/pallet_stack.tscn" id="p8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/props/seat_row.tscn" id="p9"]
+
+[node name="Airport" type="Node3D" unique_id=826269886]
+script = ExtResource("1")
+
+[node name="Zones" type="Node3D" parent="." unique_id=1508591416]
+
+[node name="Tarmac" parent="Zones" unique_id=839189348 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 72)
+size = Vector2(200, 144)
+color = Color(0.16, 0.17, 0.18, 1)
+floor_style = 0
+
+[node name="NorthTerminal" parent="Zones" unique_id=1181851966 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 21)
+size = Vector2(160, 42)
+color = Color(0.3, 0.27, 0.24, 1)
+title = "NORTH TERMINAL"
+floor_offset = 0.01
+floor_style = 1
+ceiling_height = 6.0
+sign_offset = Vector3(0, 0, 11)
+
+[node name="SouthTerminal" parent="Zones" unique_id=974700757 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 123)
+size = Vector2(160, 42)
+color = Color(0.3, 0.27, 0.24, 1)
+title = "SOUTH TERMINAL"
+floor_offset = 0.01
+floor_style = 1
+ceiling_height = 6.0
+sign_offset = Vector3(0, 0, -11)
+
+[node name="WestHangar" parent="Zones" unique_id=286216607 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 72)
+size = Vector2(40, 40)
+color = Color(0.24, 0.26, 0.3, 1)
+title = "WEST HANGAR"
+floor_offset = 0.01
+floor_style = 2
+ceiling_height = 6.0
+roof_beams = true
+sign_offset = Vector3(0, 0, -10)
+
+[node name="EastHangar" parent="Zones" unique_id=1180603053 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 178, 0, 72)
+size = Vector2(40, 40)
+color = Color(0.24, 0.26, 0.3, 1)
+title = "EAST HANGAR"
+floor_offset = 0.01
+floor_style = 2
+ceiling_height = 6.0
+roof_beams = true
+sign_offset = Vector3(0, 0, -10)
+
+[node name="ControlTower" parent="Zones" unique_id=1931290360 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 0, 55)
+size = Vector2(18, 18)
+color = Color(0.26, 0.24, 0.3, 1)
+title = "TOWER"
+floor_offset = 0.02
+floor_style = 1
+ceiling_height = 6.0
+sign_offset = Vector3(0, 0, -4)
+
+[node name="FuelDepot" parent="Zones" unique_id=1129981102 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 85)
+size = Vector2(18, 18)
+color = Color(0.3, 0.26, 0.2, 1)
+title = "FUEL"
+floor_offset = 0.02
+floor_style = 2
+ceiling_height = 6.0
+sign_offset = Vector3(0, 0, -5)
+
+[node name="Walls" type="Node3D" parent="." unique_id=1644789182]
+
+[node name="Wall000" parent="Walls" unique_id=1311759523 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 1)
+collision_mask = 0
+size = Vector3(98, 6, 2)
+
+[node name="Wall001" parent="Walls" unique_id=532263580 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 1)
+collision_mask = 0
+size = Vector3(98, 6, 2)
+
+[node name="Wall002" parent="Walls" unique_id=20222611 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 27)
+collision_mask = 0
+size = Vector3(2, 6, 50)
+
+[node name="Wall003" parent="Walls" unique_id=1388444902 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 12)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall004" parent="Walls" unique_id=1451229813 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 12)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall005" parent="Walls" unique_id=899435951 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 6)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall006" parent="Walls" unique_id=1528171652 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 6)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall007" parent="Walls" unique_id=1998312834 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 12)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall008" parent="Walls" unique_id=612685975 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 12)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall009" parent="Walls" unique_id=705293206 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 0, 27)
+collision_mask = 0
+size = Vector3(2, 6, 50)
+
+[node name="Wall010" parent="Walls" unique_id=1046026202 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 18)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall011" parent="Walls" unique_id=1546901554 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 18)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall012" parent="Walls" unique_id=927716603 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 23)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall013" parent="Walls" unique_id=2058174366 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 23)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall014" parent="Walls" unique_id=1144703132 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 0, 23)
+collision_mask = 0
+size = Vector3(30, 6, 2)
+
+[node name="Wall015" parent="Walls" unique_id=1984971382 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117, 0, 23)
+collision_mask = 0
+size = Vector3(30, 6, 2)
+
+[node name="Wall016" parent="Walls" unique_id=764483362 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 23)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall017" parent="Walls" unique_id=938263008 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 23)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall018" parent="Walls" unique_id=2131380573 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 32)
+collision_mask = 0
+size = Vector3(2, 6, 16)
+
+[node name="Wall019" parent="Walls" unique_id=1518703858 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 32)
+collision_mask = 0
+size = Vector3(2, 6, 16)
+
+[node name="Wall020" parent="Walls" unique_id=227596758 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 41)
+collision_mask = 0
+size = Vector3(20, 6, 2)
+
+[node name="Wall021" parent="Walls" unique_id=1485660075 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 41)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall022" parent="Walls" unique_id=678527563 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 41)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall023" parent="Walls" unique_id=1117662578 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 41)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall024" parent="Walls" unique_id=777873125 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 0, 41)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall025" parent="Walls" unique_id=1885193259 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 0, 41)
+collision_mask = 0
+size = Vector3(18, 6, 2)
+
+[node name="Wall026" parent="Walls" unique_id=2072553158 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 47)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall027" parent="Walls" unique_id=746050122 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 0, 47)
+collision_mask = 0
+size = Vector3(18, 6, 2)
+
+[node name="Wall028" parent="Walls" unique_id=522573029 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 0, 51)
+collision_mask = 0
+size = Vector3(2, 6, 6)
+
+[node name="Wall029" parent="Walls" unique_id=1607559083 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 55)
+collision_mask = 0
+size = Vector3(2, 6, 14)
+
+[node name="Wall030" parent="Walls" unique_id=1093015447 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 53)
+collision_mask = 0
+size = Vector3(16, 6, 2)
+
+[node name="Wall031" parent="Walls" unique_id=1501678059 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 53)
+collision_mask = 0
+size = Vector3(22, 6, 2)
+
+[node name="Wall032" parent="Walls" unique_id=756044547 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 53)
+collision_mask = 0
+size = Vector3(22, 6, 2)
+
+[node name="Wall033" parent="Walls" unique_id=648343207 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 53)
+collision_mask = 0
+size = Vector3(16, 6, 2)
+
+[node name="Wall034" parent="Walls" unique_id=45488417 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 72)
+collision_mask = 0
+size = Vector3(4, 6, 36)
+
+[node name="Wall035" parent="Walls" unique_id=1295327719 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 60)
+collision_mask = 0
+size = Vector3(2, 6, 12)
+
+[node name="Wall036" parent="Walls" unique_id=493546049 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 60)
+collision_mask = 0
+size = Vector3(2, 6, 12)
+
+[node name="Wall037" parent="Walls" unique_id=1757717913 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 198, 0, 72)
+collision_mask = 0
+size = Vector3(4, 6, 36)
+
+[node name="Wall038" parent="Walls" unique_id=410453892 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 0, 60)
+collision_mask = 0
+size = Vector3(2, 6, 4)
+
+[node name="Wall039" parent="Walls" unique_id=286322264 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 0, 63)
+collision_mask = 0
+size = Vector3(8, 6, 2)
+
+[node name="Wall040" parent="Walls" unique_id=144078667 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146, 0, 63)
+collision_mask = 0
+size = Vector3(8, 6, 2)
+
+[node name="Wall041" parent="Walls" unique_id=1105594885 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 77)
+collision_mask = 0
+size = Vector3(8, 6, 2)
+
+[node name="Wall042" parent="Walls" unique_id=1396215629 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 77)
+collision_mask = 0
+size = Vector3(6, 6, 2)
+
+[node name="Wall043" parent="Walls" unique_id=1146252082 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 84)
+collision_mask = 0
+size = Vector3(2, 6, 12)
+
+[node name="Wall044" parent="Walls" unique_id=1417722745 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 85)
+collision_mask = 0
+size = Vector3(2, 6, 14)
+
+[node name="Wall045" parent="Walls" unique_id=1787524898 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 80)
+collision_mask = 0
+size = Vector3(2, 6, 4)
+
+[node name="Wall046" parent="Walls" unique_id=1574166091 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 84)
+collision_mask = 0
+size = Vector3(2, 6, 12)
+
+[node name="Wall047" parent="Walls" unique_id=1017550278 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 89)
+collision_mask = 0
+size = Vector3(2, 6, 6)
+
+[node name="Wall048" parent="Walls" unique_id=1393325345 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 91)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall049" parent="Walls" unique_id=1073231746 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 91)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall050" parent="Walls" unique_id=814763635 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 0, 91)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall051" parent="Walls" unique_id=847509546 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, 0, 91)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall052" parent="Walls" unique_id=780161272 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 117)
+collision_mask = 0
+size = Vector3(2, 6, 50)
+
+[node name="Wall053" parent="Walls" unique_id=840621187 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 93)
+collision_mask = 0
+size = Vector3(18, 6, 2)
+
+[node name="Wall054" parent="Walls" unique_id=311948504 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199, 0, 117)
+collision_mask = 0
+size = Vector3(2, 6, 50)
+
+[node name="Wall055" parent="Walls" unique_id=1898127960 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 99)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall056" parent="Walls" unique_id=1775630942 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 103)
+collision_mask = 0
+size = Vector3(20, 6, 2)
+
+[node name="Wall057" parent="Walls" unique_id=899275652 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 103)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall058" parent="Walls" unique_id=532712265 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 103)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall059" parent="Walls" unique_id=867300534 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 103)
+collision_mask = 0
+size = Vector3(24, 6, 2)
+
+[node name="Wall060" parent="Walls" unique_id=935649810 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 145, 0, 103)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall061" parent="Walls" unique_id=1823787279 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 171, 0, 103)
+collision_mask = 0
+size = Vector3(18, 6, 2)
+
+[node name="Wall062" parent="Walls" unique_id=363490515 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 112)
+collision_mask = 0
+size = Vector3(2, 6, 16)
+
+[node name="Wall063" parent="Walls" unique_id=1401749469 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 112)
+collision_mask = 0
+size = Vector3(2, 6, 16)
+
+[node name="Wall064" parent="Walls" unique_id=722212077 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 121)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall065" parent="Walls" unique_id=2118165319 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 121)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall066" parent="Walls" unique_id=1110980074 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 0, 121)
+collision_mask = 0
+size = Vector3(30, 6, 2)
+
+[node name="Wall067" parent="Walls" unique_id=979221043 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117, 0, 121)
+collision_mask = 0
+size = Vector3(30, 6, 2)
+
+[node name="Wall068" parent="Walls" unique_id=430240672 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 121)
+collision_mask = 0
+size = Vector3(26, 6, 2)
+
+[node name="Wall069" parent="Walls" unique_id=351248892 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 121)
+collision_mask = 0
+size = Vector3(14, 6, 2)
+
+[node name="Wall070" parent="Walls" unique_id=1875805968 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 132)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall071" parent="Walls" unique_id=905803481 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 132)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall072" parent="Walls" unique_id=1474358680 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 126)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall073" parent="Walls" unique_id=2050037410 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 126)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall074" parent="Walls" unique_id=1312114682 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 149, 0, 132)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall075" parent="Walls" unique_id=2106221076 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 132)
+collision_mask = 0
+size = Vector3(2, 6, 20)
+
+[node name="Wall076" parent="Walls" unique_id=1859221695 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 138)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall077" parent="Walls" unique_id=2135922056 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 138)
+collision_mask = 0
+size = Vector3(2, 6, 8)
+
+[node name="Wall078" parent="Walls" unique_id=353385846 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 143)
+collision_mask = 0
+size = Vector3(98, 6, 2)
+
+[node name="Wall079" parent="Walls" unique_id=82844286 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 143)
+collision_mask = 0
+size = Vector3(98, 6, 2)
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=86033391]
+
+[node name="BaggageSorter00" parent="Obstacles" unique_id=783756204 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 60)
+collision_mask = 0
+size = Vector3(46, 4.6, 4)
+style = 4
+color = Color(0.62, 0.64, 0.68, 1)
+
+[node name="BaggageSorter01" parent="Obstacles" unique_id=598022985 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 88)
+collision_mask = 0
+size = Vector3(42, 4.6, 4)
+style = 4
+color = Color(0.62, 0.64, 0.68, 1)
+
+[node name="Crate00" parent="Obstacles" unique_id=24470370 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 61)
+collision_mask = 0
+size = Vector3(6, 4.6, 6)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="Crate01" parent="Obstacles" unique_id=1674550042 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 0, 60)
+collision_mask = 0
+size = Vector3(6, 4.6, 4)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="Crate02" parent="Obstacles" unique_id=1988301370 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 60)
+collision_mask = 0
+size = Vector3(6, 4.6, 4)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="Crate03" parent="Obstacles" unique_id=279609849 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 189, 0, 61)
+collision_mask = 0
+size = Vector3(6, 4.6, 6)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="Crate04" parent="Obstacles" unique_id=290536522 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 83)
+collision_mask = 0
+size = Vector3(8, 4.6, 6)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="Crate05" parent="Obstacles" unique_id=185761712 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188, 0, 83)
+collision_mask = 0
+size = Vector3(8, 4.6, 6)
+style = 2
+color = Color(0.45, 0.33, 0.2, 1)
+
+[node name="LowCovers" type="Node3D" parent="." unique_id=1428826797]
+
+[node name="Bench00" parent="LowCovers" unique_id=1780009489 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 31)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench02" parent="LowCovers" unique_id=362913398 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 31)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench04" parent="LowCovers" unique_id=738044474 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 31)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench06" parent="LowCovers" unique_id=705209930 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 31)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench08" parent="LowCovers" unique_id=1335723010 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 0, 31)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench09" parent="LowCovers" unique_id=1879856192 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 0, 49)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench10" parent="LowCovers" unique_id=1643018942 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 49)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench11" parent="LowCovers" unique_id=314449814 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 72)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.2, 8)
+
+[node name="Bench12" parent="LowCovers" unique_id=931366897 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 0, 72)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.2, 8)
+
+[node name="Bench13" parent="LowCovers" unique_id=1423422288 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 72)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(10, 1.2, 4)
+
+[node name="Bench14" parent="LowCovers" unique_id=839273726 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 71)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench15" parent="LowCovers" unique_id=1947566366 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 72)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(10, 1.2, 4)
+
+[node name="Bench16" parent="LowCovers" unique_id=1733103860 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 0, 73)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench17" parent="LowCovers" unique_id=1105944919 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 0, 83)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 1.2, 6)
+
+[node name="Bench18" parent="LowCovers" unique_id=1136397343 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167, 0, 83)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 1.2, 6)
+
+[node name="Bench19" parent="LowCovers" unique_id=1501294242 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0, 97)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench20" parent="LowCovers" unique_id=779270273 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 97)
+collision_layer = 2
+collision_mask = 0
+style = 2
+
+[node name="Bench21" parent="LowCovers" unique_id=629900726 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 99)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.2, 2)
+style = 2
+
+[node name="Bench22" parent="LowCovers" unique_id=1333485723 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 113)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench24" parent="LowCovers" unique_id=1194535019 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 113)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench26" parent="LowCovers" unique_id=35824454 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 113)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench28" parent="LowCovers" unique_id=1849261013 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 113)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Bench30" parent="LowCovers" unique_id=1410927304 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 0, 113)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(8, 1.2, 2)
+style = 1
+
+[node name="Conveyor00" parent="LowCovers" unique_id=1242543925 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 50)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.3, 16)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Conveyor01" parent="LowCovers" unique_id=501381359 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103, 0, 56)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 1.3, 4)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Conveyor02" parent="LowCovers" unique_id=347292029 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 65)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.3, 6)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Conveyor04" parent="LowCovers" unique_id=70891403 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 77)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.3, 6)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Conveyor05" parent="LowCovers" unique_id=1089308538 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 84)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(6, 1.3, 4)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Conveyor06" parent="LowCovers" unique_id=12515528 instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 96)
+collision_layer = 2
+collision_mask = 0
+size = Vector3(4, 1.3, 12)
+clearance = 1.0
+style = 5
+color = Color(0.5, 0.52, 0.56, 1)
+
+[node name="Doors" type="Node3D" parent="." unique_id=67495283]
+
+[node name="Boarded00" parent="Doors" unique_id=794997952 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 0, 23)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Boarded01" parent="Doors" unique_id=448317246 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 41)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Boarded02" parent="Doors" unique_id=1321239177 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 53)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Boarded03" parent="Doors" unique_id=1982838469 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 182, 0, 53)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Boarded04" parent="Doors" unique_id=325212133 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 0, 63)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2, 3.2, 2)
+
+[node name="Boarded05" parent="Doors" unique_id=1351369184 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 84)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2, 3.2, 4)
+
+[node name="Boarded06" parent="Doors" unique_id=287359602 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 103)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Boarded07" parent="Doors" unique_id=360065088 instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 0, 121)
+collision_layer = 4
+collision_mask = 0
+
+[node name="KeycardDoor00" parent="Doors" unique_id=1729211278 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 12)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2, 3.2, 4)
+
+[node name="KeycardDoor01" parent="Doors" unique_id=207389693 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 23)
+collision_layer = 4
+collision_mask = 0
+
+[node name="KeycardDoor02" parent="Doors" unique_id=235748700 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0, 41)
+collision_layer = 4
+collision_mask = 0
+
+[node name="KeycardDoor03" parent="Doors" unique_id=1298046436 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 0, 56)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2, 3.2, 4)
+
+[node name="KeycardDoor04" parent="Doors" unique_id=261731321 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, 0, 103)
+collision_layer = 4
+collision_mask = 0
+
+[node name="KeycardDoor05" parent="Doors" unique_id=1507828437 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 121)
+collision_layer = 4
+collision_mask = 0
+
+[node name="KeycardDoor06" parent="Doors" unique_id=525665038 instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 132)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(2, 3.2, 4)
+
+[node name="ExitN" parent="Doors" unique_id=712471270 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 1)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(4, 3.6, 2)
+
+[node name="ExitS" parent="Doors" unique_id=793990865 instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 143)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(4, 3.6, 2)
+exit_name = "S"
+
+[node name="Objectives" type="Node3D" parent="." unique_id=538196843]
+
+[node name="Breakers" type="Node3D" parent="Objectives" unique_id=1780529287]
+
+[node name="Breaker0" parent="Objectives/Breakers" unique_id=207288263 instance=ExtResource("8")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 173, 0, 7)
+
+[node name="Breaker1" parent="Objectives/Breakers" unique_id=1588268568 instance=ExtResource("8")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 193, 0, 57)
+
+[node name="Breaker2" parent="Objectives/Breakers" unique_id=2065316400 instance=ExtResource("8")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 7, 0, 87)
+
+[node name="KeycardSpots" type="Node3D" parent="Objectives" unique_id=1940130002]
+
+[node name="KeycardSpot0" parent="Objectives/KeycardSpots" unique_id=1356088167 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 0, 19)
+
+[node name="KeycardSpot1" parent="Objectives/KeycardSpots" unique_id=1175448021 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 19)
+
+[node name="KeycardSpot2" parent="Objectives/KeycardSpots" unique_id=463390977 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 0, 59)
+
+[node name="KeycardSpot3" parent="Objectives/KeycardSpots" unique_id=942566066 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, 81)
+
+[node name="KeycardSpot4" parent="Objectives/KeycardSpots" unique_id=520818998 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 89)
+
+[node name="KeycardSpot5" parent="Objectives/KeycardSpots" unique_id=1769131894 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 133)
+
+[node name="KeycardSpot6" parent="Objectives/KeycardSpots" unique_id=1154406155 instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 0, 133)
+
+[node name="PanelSpots" type="Node3D" parent="Objectives" unique_id=1698752105]
+
+[node name="PanelSpot0" parent="Objectives/PanelSpots" unique_id=212248762 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57, 0, 5)
+
+[node name="PanelSpot1" parent="Objectives/PanelSpots" unique_id=964567802 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 127, 0, 7)
+
+[node name="PanelSpot2" parent="Objectives/PanelSpots" unique_id=1618839963 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137, 0, 51)
+
+[node name="PanelSpot3" parent="Objectives/PanelSpots" unique_id=1172548298 instance=ExtResource("10")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 33, 0, 57)
+
+[node name="PanelSpot4" parent="Objectives/PanelSpots" unique_id=1345216870 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 65)
+
+[node name="PanelSpot5" parent="Objectives/PanelSpots" unique_id=1310145426 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91, 0, 95)
+
+[node name="PanelSpot6" parent="Objectives/PanelSpots" unique_id=712225840 instance=ExtResource("10")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 141, 0, 119)
+
+[node name="PanelSpot7" parent="Objectives/PanelSpots" unique_id=1888087649 instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 125)
+
+[node name="PanelSpot8" parent="Objectives/PanelSpots" unique_id=1125886449 instance=ExtResource("10")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 173, 0, 139)
+
+[node name="Spawns" type="Node3D" parent="." unique_id=858053570]
+
+[node name="SurvivorEntrance" type="Marker3D" parent="Spawns" unique_id=272960720 groups=["survivor_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 137)
+
+[node name="HunterSpawnA_WestHangar" type="Marker3D" parent="Spawns" unique_id=1982209575 groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 79)
+
+[node name="HunterSpawnB_NorthConcourse" type="Marker3D" parent="Spawns" unique_id=1326776839 groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 27)
+
+[node name="HunterSpawnC_EastHangar" type="Marker3D" parent="Spawns" unique_id=804626868 groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 185, 0, 79)
+
+[node name="PowerLamps" type="Node3D" parent="." unique_id=175359991]
+
+[node name="Lamp00" parent="PowerLamps" unique_id=1519056727 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 4.9, 31)
+
+[node name="Lamp01" parent="PowerLamps" unique_id=750379658 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 4.9, 31)
+
+[node name="Lamp02" parent="PowerLamps" unique_id=191999304 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 31)
+
+[node name="Lamp03" parent="PowerLamps" unique_id=623026913 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 4.9, 31)
+
+[node name="Lamp04" parent="PowerLamps" unique_id=1131166934 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 4.9, 31)
+
+[node name="Lamp05" parent="PowerLamps" unique_id=1646023856 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 4.9, 13)
+
+[node name="Lamp06" parent="PowerLamps" unique_id=1187991423 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 4.9, 13)
+
+[node name="Lamp07" parent="PowerLamps" unique_id=476810026 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 13)
+
+[node name="Lamp08" parent="PowerLamps" unique_id=1647402447 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 4.9, 13)
+
+[node name="Lamp09" parent="PowerLamps" unique_id=52381501 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 4.9, 13)
+
+[node name="Lamp10" parent="PowerLamps" unique_id=1163047530 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 4.9, 113)
+
+[node name="Lamp11" parent="PowerLamps" unique_id=1532584997 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 4.9, 113)
+
+[node name="Lamp12" parent="PowerLamps" unique_id=361827612 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 113)
+
+[node name="Lamp13" parent="PowerLamps" unique_id=1133317608 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 4.9, 113)
+
+[node name="Lamp14" parent="PowerLamps" unique_id=21104750 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 4.9, 113)
+
+[node name="Lamp15" parent="PowerLamps" unique_id=328476819 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 4.9, 131)
+
+[node name="Lamp16" parent="PowerLamps" unique_id=625215388 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 4.9, 131)
+
+[node name="Lamp17" parent="PowerLamps" unique_id=132776737 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 131)
+
+[node name="Lamp18" parent="PowerLamps" unique_id=1019499388 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 133, 4.9, 131)
+
+[node name="Lamp19" parent="PowerLamps" unique_id=1714015516 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 4.9, 131)
+
+[node name="Lamp20" parent="PowerLamps" unique_id=2060247259 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 4.9, 71)
+
+[node name="Lamp21" parent="PowerLamps" unique_id=218186441 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 4.9, 71)
+
+[node name="Lamp22" parent="PowerLamps" unique_id=787506325 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 4.9, 55)
+
+[node name="Lamp23" parent="PowerLamps" unique_id=1080792962 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 4.9, 85)
+
+[node name="Lamp24" parent="PowerLamps" unique_id=88961828 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 49)
+mount = 1
+
+[node name="Lamp25" parent="PowerLamps" unique_id=1943075770 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 4.9, 95)
+mount = 1
+
+[node name="Lamp26" parent="PowerLamps" unique_id=2060773197 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 4.9, 61)
+mount = 1
+
+[node name="Lamp27" parent="PowerLamps" unique_id=713134534 instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 4.9, 81)
+mount = 1
+
+[node name="CoverProps" type="Node3D" parent="." unique_id=1803611220]
+
+[node name="Prop_OfficeN_Desk01" parent="CoverProps" unique_id=1929721352 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 3)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Desk02" parent="CoverProps" unique_id=1007305379 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 3)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Desk03" parent="CoverProps" unique_id=987139922 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 3)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Desk04" parent="CoverProps" unique_id=1395263666 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 3)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Desk05" parent="CoverProps" unique_id=1809100780 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 9)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeN_Desk06" parent="CoverProps" unique_id=1558631726 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 11)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Desk07" parent="CoverProps" unique_id=1920829206 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 9)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeN_Desk08" parent="CoverProps" unique_id=1933108574 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 11)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeN_Cabinets01" parent="CoverProps" unique_id=194873042 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 15)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_OfficeN_Cabinets02" parent="CoverProps" unique_id=1948963663 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 17)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_OfficeN_Cabinets03" parent="CoverProps" unique_id=1051621649 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 7)
+collision_mask = 0
+facing = 3
+
+[node name="Prop_OfficeN_Cabinets04" parent="CoverProps" unique_id=1541404200 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 9)
+collision_mask = 0
+facing = 3
+
+[node name="Prop_OfficeN_Boxes01" parent="CoverProps" unique_id=1915433741 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 17)
+collision_mask = 0
+
+[node name="Prop_OfficeN_Boxes02" parent="CoverProps" unique_id=658065440 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 19)
+collision_mask = 0
+
+[node name="Prop_StorageN_Crates01" parent="CoverProps" unique_id=1343191772 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0, 3)
+collision_mask = 0
+
+[node name="Prop_StorageN_Crates02" parent="CoverProps" unique_id=1291397210 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 3)
+collision_mask = 0
+
+[node name="Prop_StorageN_Crates03" parent="CoverProps" unique_id=953686471 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 3)
+collision_mask = 0
+
+[node name="Prop_StorageN_Pallet01" parent="CoverProps" unique_id=42153610 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 0, 5)
+collision_mask = 0
+
+[node name="Prop_StorageN_Pallet02" parent="CoverProps" unique_id=150071301 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 5)
+collision_mask = 0
+
+[node name="Prop_StorageN_Pallet03" parent="CoverProps" unique_id=1361989433 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 0, 11)
+collision_mask = 0
+
+[node name="Prop_StorageN_Pallet04" parent="CoverProps" unique_id=333951927 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65, 0, 11)
+collision_mask = 0
+
+[node name="Prop_StorageN_Crates04" parent="CoverProps" unique_id=309400942 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0, 11)
+collision_mask = 0
+
+[node name="Prop_Apron_Cart01" parent="CoverProps" unique_id=1178720972 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 71)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_StorageN_Boxes04" parent="CoverProps" unique_id=570297721 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 17)
+collision_mask = 0
+
+[node name="Prop_StorageN_Boxes05" parent="CoverProps" unique_id=42241180 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 19)
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats01" parent="CoverProps" unique_id=527233561 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 5)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats02" parent="CoverProps" unique_id=71166338 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 11)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats03" parent="CoverProps" unique_id=1030285630 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 17)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats04" parent="CoverProps" unique_id=1279062695 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 5)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats05" parent="CoverProps" unique_id=2010919016 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 11)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Seats06" parent="CoverProps" unique_id=1053273911 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 17)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallN_Luggage01" parent="CoverProps" unique_id=301585915 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 0, 21)
+collision_mask = 0
+
+[node name="Prop_ExithallN_Luggage02" parent="CoverProps" unique_id=1617103600 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 21)
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Seats07" parent="CoverProps" unique_id=815834299 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 0, 7)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Seats08" parent="CoverProps" unique_id=631900163 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 0, 13)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Seats09" parent="CoverProps" unique_id=803870967 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 0, 17)
+collision_layer = 2
+collision_mask = 0
+cells = Vector2i(2, 1)
+
+[node name="Prop_GateloungeN_Luggage04" parent="CoverProps" unique_id=1731330993 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 3)
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Luggage05" parent="CoverProps" unique_id=516658737 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 19)
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Luggage06" parent="CoverProps" unique_id=897607385 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 21)
+collision_mask = 0
+
+[node name="Prop_GateloungeN_Cart02" parent="CoverProps" unique_id=400445406 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 144, 0, 19)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Bench01" parent="CoverProps" unique_id=1667918630 instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 3)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Cabinets05" parent="CoverProps" unique_id=1057103481 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 7)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_MaintenanceN_Cabinets06" parent="CoverProps" unique_id=1576062607 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 9)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_MaintenanceN_Crates05" parent="CoverProps" unique_id=658120824 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 3)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Crates06" parent="CoverProps" unique_id=1970861826 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 3)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Pallet05" parent="CoverProps" unique_id=520589842 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, 0, 11)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Pallet06" parent="CoverProps" unique_id=334183403 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 11)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Cart03" parent="CoverProps" unique_id=2064617368 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 17)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Boxes06" parent="CoverProps" unique_id=1688439812 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, 17)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Boxes07" parent="CoverProps" unique_id=489376730 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, 19)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Crates07" parent="CoverProps" unique_id=523015842 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163, 0, 9)
+collision_mask = 0
+
+[node name="Prop_MaintenanceN_Crates08" parent="CoverProps" unique_id=1640404539 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 0, 9)
+collision_mask = 0
+
+[node name="Prop_OfficeS_Desk09" parent="CoverProps" unique_id=1035282201 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 141)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Desk10" parent="CoverProps" unique_id=2100520344 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 141)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Desk11" parent="CoverProps" unique_id=807348764 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 141)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Desk12" parent="CoverProps" unique_id=16245503 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 141)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Desk13" parent="CoverProps" unique_id=1477041704 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 135)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeS_Desk14" parent="CoverProps" unique_id=960775441 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 133)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Desk15" parent="CoverProps" unique_id=2025389399 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 137)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_OfficeS_Desk16" parent="CoverProps" unique_id=1881054989 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 135)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_OfficeS_Cabinets07" parent="CoverProps" unique_id=544298287 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 129)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_OfficeS_Cabinets08" parent="CoverProps" unique_id=1702776023 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 127)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_OfficeS_Cabinets09" parent="CoverProps" unique_id=879180953 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 137)
+collision_mask = 0
+facing = 3
+
+[node name="Prop_OfficeS_Cabinets10" parent="CoverProps" unique_id=2023059207 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 135)
+collision_mask = 0
+facing = 3
+
+[node name="Prop_OfficeS_Boxes10" parent="CoverProps" unique_id=1123463733 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Crates09" parent="CoverProps" unique_id=1778754051 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Crates10" parent="CoverProps" unique_id=1034395712 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Crates11" parent="CoverProps" unique_id=498270772 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Pallet07" parent="CoverProps" unique_id=1683553289 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 139)
+collision_mask = 0
+
+[node name="Prop_StorageS_Pallet08" parent="CoverProps" unique_id=913012240 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 137)
+collision_mask = 0
+
+[node name="Prop_StorageS_Pallet09" parent="CoverProps" unique_id=527966473 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Pallet10" parent="CoverProps" unique_id=1340286845 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 141)
+collision_mask = 0
+
+[node name="Prop_StorageS_Crates12" parent="CoverProps" unique_id=232706339 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0, 129)
+collision_mask = 0
+
+[node name="Prop_Apron_Cart04" parent="CoverProps" unique_id=2023507688 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 71)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_StorageS_Boxes11" parent="CoverProps" unique_id=162100432 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 123)
+collision_mask = 0
+
+[node name="Prop_StorageS_Boxes12" parent="CoverProps" unique_id=1381724191 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 0, 123)
+collision_mask = 0
+
+[node name="Prop_ExithallS_Seats10" parent="CoverProps" unique_id=1756592069 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 127)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallS_Seats11" parent="CoverProps" unique_id=501455563 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 133)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallS_Seats12" parent="CoverProps" unique_id=509898105 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 139)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallS_Seats13" parent="CoverProps" unique_id=1326458938 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85, 0, 139)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallS_Seats14" parent="CoverProps" unique_id=1257197593 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 125)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_ExithallS_Luggage07" parent="CoverProps" unique_id=807287307 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115, 0, 123)
+collision_mask = 0
+
+[node name="Prop_ExithallS_Luggage09" parent="CoverProps" unique_id=263671508 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 117, 0, 141)
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Seats15" parent="CoverProps" unique_id=1640080462 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 0, 137)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Seats16" parent="CoverProps" unique_id=167136528 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139, 0, 131)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Seats17" parent="CoverProps" unique_id=1272777825 instance=ExtResource("p9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134, 0, 141)
+collision_layer = 2
+collision_mask = 0
+cells = Vector2i(2, 1)
+
+[node name="Prop_GateloungeS_Luggage10" parent="CoverProps" unique_id=1283062291 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 141)
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Luggage11" parent="CoverProps" unique_id=494594014 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 125)
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Luggage12" parent="CoverProps" unique_id=544461686 instance=ExtResource("p7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121, 0, 123)
+collision_mask = 0
+
+[node name="Prop_GateloungeS_Cart05" parent="CoverProps" unique_id=1192557163 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 142, 0, 125)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Bench02" parent="CoverProps" unique_id=1705323779 instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 154, 0, 141)
+collision_layer = 2
+collision_mask = 0
+facing = 2
+
+[node name="Prop_MaintenanceS_Cabinets11" parent="CoverProps" unique_id=758832443 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 137)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_MaintenanceS_Cabinets12" parent="CoverProps" unique_id=1499178747 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 151, 0, 135)
+collision_mask = 0
+facing = 1
+
+[node name="Prop_MaintenanceS_Crates13" parent="CoverProps" unique_id=1665772898 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 141)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Crates14" parent="CoverProps" unique_id=1983545073 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161, 0, 141)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Pallet11" parent="CoverProps" unique_id=1557290716 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 157, 0, 133)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Pallet12" parent="CoverProps" unique_id=1695012315 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 133)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Cart06" parent="CoverProps" unique_id=215260471 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 176, 0, 125)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Boxes13" parent="CoverProps" unique_id=921022081 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, 129)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Boxes14" parent="CoverProps" unique_id=463991691 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 175, 0, 129)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Crates15" parent="CoverProps" unique_id=1075482775 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 0, 135)
+collision_mask = 0
+
+[node name="Prop_MaintenanceS_Crates16" parent="CoverProps" unique_id=70165168 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167, 0, 135)
+collision_mask = 0
+
+[node name="Prop_Westhangar_Pallet13" parent="CoverProps" unique_id=691848183 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, 59)
+collision_mask = 0
+
+[node name="Prop_Westhangar_Pallet14" parent="CoverProps" unique_id=2071402536 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 59)
+collision_mask = 0
+
+[node name="Prop_Westhangar_Crates17" parent="CoverProps" unique_id=31049851 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 55)
+collision_mask = 0
+
+[node name="Prop_Westhangar_Crates18" parent="CoverProps" unique_id=209655705 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 55)
+collision_mask = 0
+
+[node name="Prop_Westhangar_Bench03" parent="CoverProps" unique_id=1841522103 instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 77)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_Westhangar_Cart07" parent="CoverProps" unique_id=1884439506 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 85)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_Westhangar_Boxes15" parent="CoverProps" unique_id=1944671333 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37, 0, 89)
+collision_mask = 0
+
+[node name="Prop_Easthangar_Pallet15" parent="CoverProps" unique_id=892601738 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 0, 59)
+collision_mask = 0
+
+[node name="Prop_Easthangar_Pallet16" parent="CoverProps" unique_id=1331928703 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 179, 0, 59)
+collision_mask = 0
+
+[node name="Prop_Easthangar_Crates20" parent="CoverProps" unique_id=2003532074 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 193, 0, 63)
+collision_mask = 0
+
+[node name="Prop_Easthangar_Crates21" parent="CoverProps" unique_id=1791004334 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 195, 0, 63)
+collision_mask = 0
+
+[node name="Prop_Easthangar_Bench04" parent="CoverProps" unique_id=1321131986 instance=ExtResource("p1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 184, 0, 75)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_Easthangar_Cart08" parent="CoverProps" unique_id=320529347 instance=ExtResource("p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 0, 87)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_Easthangar_Boxes16" parent="CoverProps" unique_id=863024250 instance=ExtResource("p2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 163, 0, 89)
+collision_mask = 0
+
+[node name="Prop_Tower_Desk17" parent="CoverProps" unique_id=988661679 instance=ExtResource("p6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 49)
+collision_layer = 2
+collision_mask = 0
+
+[node name="Prop_Tower_Cabinets13" parent="CoverProps" unique_id=1220791286 instance=ExtResource("p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 147, 0, 51)
+collision_mask = 0
+facing = 3
+
+[node name="Prop_Fueldepot_Drums23" parent="CoverProps" unique_id=417480027 instance=ExtResource("p5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 83)
+collision_mask = 0
+prop_type = 9
+
+[node name="Prop_Fueldepot_Pallet17" parent="CoverProps" unique_id=1896245092 instance=ExtResource("p8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 85)
+collision_mask = 0
+
+[node name="VentSpots" type="Node3D" parent="." unique_id=867822432]
+
+[node name="V01_NorthConcourseW" type="Marker3D" parent="VentSpots" unique_id=1242687328 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, 27)
+
+[node name="V02_NorthConcourseE" type="Marker3D" parent="VentSpots" unique_id=352537944 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 159, 0, 27)
+
+[node name="V03_NorthOffice" type="Marker3D" parent="VentSpots" unique_id=434949996 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 13)
+
+[node name="V04_NorthExitHall" type="Marker3D" parent="VentSpots" unique_id=109966206 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99, 0, 13)
+
+[node name="V05_SouthConcourse" type="Marker3D" parent="VentSpots" unique_id=277993498 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 117)
+
+[node name="V06_SouthOffice" type="Marker3D" parent="VentSpots" unique_id=255323518 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 131)
+
+[node name="V07_SouthGateLounge" type="Marker3D" parent="VentSpots" unique_id=431188317 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131, 0, 131)
+
+[node name="V08_WestHangar" type="Marker3D" parent="VentSpots" unique_id=1707982858 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 79)
+
+[node name="V09_EastHangar" type="Marker3D" parent="VentSpots" unique_id=1316169527 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 173, 0, 79)
+
+[node name="V10_ControlTower" type="Marker3D" parent="VentSpots" unique_id=635510567 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 141, 0, 57)
+
+[node name="V11_FuelDepot" type="Marker3D" parent="VentSpots" unique_id=1877723336 groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61, 0, 87)

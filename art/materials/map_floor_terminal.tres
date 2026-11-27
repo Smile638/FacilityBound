@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/map_floor_terminal_albedo.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/map_floor_terminal_normal.png" id="2"]
+
+[resource]
+resource_name = "map_floor_terminal"
+albedo_texture = ExtResource("1")
+roughness = 0.6
+normal_enabled = true
+normal_scale = 1
+normal_texture = ExtResource("2")
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar_sharpness = 4.0
+texture_filter = 5

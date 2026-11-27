@@ -1,0 +1,748 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/airport.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/zone.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/boarded_door.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard_door.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/exit.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/breaker.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/keycard.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hack_panel.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/power_lamp.tscn" id="11"]
+[ext_resource type="Script" path="res://scripts/props/cover_prop.gd" id="12"]
+[ext_resource type="Script" path="res://scripts/props/decor.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/props/test_dummy.gd" id="15"]
+[ext_resource type="Script" path="res://scripts/props/test_range_markings.gd" id="16"]
+
+[node name="TestRange" type="Node3D"]
+script = ExtResource("1")
+size_tiles = Vector2i(60, 44)
+tile_size = 2
+
+[node name="Zones" type="Node3D" parent="."]
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="LowCovers" type="Node3D" parent="."]
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="Objectives" type="Node3D" parent="."]
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="PowerLamps" type="Node3D" parent="."]
+
+[node name="CoverProps" type="Node3D" parent="."]
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="PowerRooms" type="Node3D" parent="."]
+
+[node name="VentSpots" type="Node3D" parent="."]
+
+[node name="Dummies" type="Node3D" parent="."]
+
+[node name="Markings" type="Node3D" parent="."]
+
+[node name="Breakers" type="Node3D" parent="Objectives"]
+
+[node name="KeycardSpots" type="Node3D" parent="Objectives"]
+
+[node name="PanelSpots" type="Node3D" parent="Objectives"]
+
+[node name="RangeSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 60, 30, 44)
+light_energy = 1.1
+shadow_enabled = false
+
+[node name="Range" parent="Zones" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 44)
+size = Vector2(120, 88)
+color = Color(0.26, 0.27, 0.29, 1)
+title = ""
+floor_offset = 0
+floor_style = 0
+
+[node name="VentHall" parent="Zones" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91, 0, 16)
+size = Vector2(54, 28)
+color = Color(0.26, 0.27, 0.29, 1)
+title = "VENT HALL"
+floor_offset = 0.01
+floor_style = 2
+ceiling_height = 6
+
+[node name="SmallRoom" parent="Zones" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115, 0, 27)
+size = Vector2(6, 6)
+color = Color(0.26, 0.27, 0.29, 1)
+title = ""
+floor_offset = 0.02
+floor_style = 3
+ceiling_height = 6
+
+[node name="LowPassage" parent="Zones" instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 42)
+size = Vector2(4, 16)
+color = Color(0.26, 0.27, 0.29, 1)
+title = ""
+floor_offset = 0.01
+floor_style = 4
+ceiling_height = 4.7
+
+[node name="Wall000" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 0, 1)
+size = Vector3(94, 6, 2)
+
+[node name="Wall001" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 1)
+size = Vector3(22, 6, 2)
+
+[node name="Wall002" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 45)
+size = Vector3(2, 6, 86)
+
+[node name="Wall003" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 0, 8)
+size = Vector3(2, 6, 12)
+
+[node name="Wall004" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119, 0, 45)
+size = Vector3(2, 6, 86)
+
+[node name="Wall005" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63, 0, 25)
+size = Vector3(2, 6, 14)
+
+[node name="Wall006" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 114, 0, 23)
+size = Vector3(8, 6, 2)
+
+[node name="Wall007" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 0, 25)
+size = Vector3(2, 6, 2)
+
+[node name="Wall008" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, 31)
+size = Vector3(8, 6, 2)
+
+[node name="Wall009" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83, 0, 31)
+size = Vector3(14, 6, 2)
+
+[node name="Wall010" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 0, 31)
+size = Vector3(24, 6, 2)
+
+[node name="Wall011" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Wall012" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Wall013" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Wall014" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 0, 36)
+size = Vector3(8, 6, 4)
+
+[node name="Wall015" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Wall016" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Wall017" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97, 0, 44)
+size = Vector3(2, 6, 12)
+
+[node name="Wall018" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 91, 0, 42)
+size = Vector3(6, 6, 4)
+
+[node name="Wall019" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 0, 48)
+size = Vector3(6, 6, 4)
+
+[node name="Wall020" parent="Walls" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, 87)
+size = Vector3(116, 6, 2)
+
+[node name="SightWall_1_2m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 35)
+size = Vector3(4, 1.2, 2)
+color = Color(0.55, 0.57, 0.6, 1)
+style = 3
+
+[node name="SightWall_2_0m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 35)
+size = Vector3(4, 2, 2)
+color = Color(0.55, 0.57, 0.6, 1)
+style = 3
+
+[node name="SightWall_3_4m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 35)
+size = Vector3(4, 3.4, 2)
+color = Color(0.55, 0.57, 0.6, 1)
+style = 3
+
+[node name="SightWall_4_6m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 35)
+size = Vector3(4, 4.6, 2)
+color = Color(0.55, 0.57, 0.6, 1)
+style = 3
+
+[node name="SightWall_6_0m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 35)
+size = Vector3(4, 6, 2)
+color = Color(0.55, 0.57, 0.6, 1)
+style = 3
+
+[node name="Corridor3m_W" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.5, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="Corridor3m_E" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.5, 0, 42)
+size = Vector3(2, 6, 16)
+
+[node name="CrashWall" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 5)
+size = Vector3(10, 6, 2)
+color = Color(0.7, 0.5, 0.15, 1)
+
+[node name="StepLedge_0_4m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 59)
+size = Vector3(4, 0.4, 4)
+color = Color(0.6, 0.6, 0.62, 1)
+style = 3
+
+[node name="Stair1_0_3m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 59)
+size = Vector3(1.98, 0.3, 4)
+color = Color(0.6, 0.6, 0.62, 1)
+style = 3
+
+[node name="Stair2_0_6m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 0, 59)
+size = Vector3(1.98, 0.6, 4)
+color = Color(0.6, 0.6, 0.62, 1)
+style = 3
+
+[node name="Stair3_0_9m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 0, 59)
+size = Vector3(1.98, 0.9, 4)
+color = Color(0.6, 0.6, 0.62, 1)
+style = 3
+
+[node name="Platform_1_0m" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89, 0, 59)
+size = Vector3(6, 1, 6)
+color = Color(0.5, 0.52, 0.56, 1)
+style = 3
+
+[node name="Pillar_69_69" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 69)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_69_75" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 75)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_69_81" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 81)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_75_69" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 69)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_75_75" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 75)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_75_81" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 81)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_81_69" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 69)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_81_75" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 75)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_81_81" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 81)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_87_69" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 0, 69)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_87_75" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 0, 75)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Pillar_87_81" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 0, 81)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.45, 0.46, 0.5, 1)
+style = 3
+
+[node name="Slalom1" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 57)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.85, 0.35, 0.2, 1)
+style = 3
+
+[node name="Slalom2" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 0, 65)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.85, 0.35, 0.2, 1)
+style = 3
+
+[node name="Slalom3" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 73)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.85, 0.35, 0.2, 1)
+style = 3
+
+[node name="Slalom4" parent="Obstacles" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 0, 81)
+size = Vector3(1.2, 6, 1.2)
+color = Color(0.85, 0.35, 0.2, 1)
+style = 3
+
+[node name="ExitN" parent="Doors" instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, 1)
+size = Vector3(4, 3.6, 2)
+exit_name = "N"
+
+[node name="BoardedDoor_SmallRoom" parent="Doors" instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 111, 0, 28)
+size = Vector3(2, 3.2, 4)
+
+[node name="KeycardDoor_Hall" parent="Doors" instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74, 0, 31)
+size = Vector3(4, 3.2, 2)
+
+[node name="Breaker0" parent="Objectives/Breakers" instance=ExtResource("8")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 64.45, 0, 7)
+
+[node name="Breaker1" parent="Objectives/Breakers" instance=ExtResource("8")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 64.45, 0, 25)
+
+[node name="Breaker2" parent="Objectives/Breakers" instance=ExtResource("8")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 117.55, 0, 11)
+
+[node name="KeycardSpot0" parent="Objectives/KeycardSpots" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, 21)
+
+[node name="KeycardSpot1" parent="Objectives/KeycardSpots" instance=ExtResource("9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77, 0, 15)
+
+[node name="PanelSpot0" parent="Objectives/PanelSpots" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, 0, 2.45)
+
+[node name="PanelSpot1" parent="Objectives/PanelSpots" instance=ExtResource("10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 0, 2.45)
+
+[node name="PanelSpot2" parent="Objectives/PanelSpots" instance=ExtResource("10")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 81, 0, 29.55)
+
+[node name="PanelSpot3" parent="Objectives/PanelSpots" instance=ExtResource("10")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 101, 0, 29.55)
+
+[node name="SurvivorEntrance" type="Marker3D" parent="Spawns" groups=["survivor_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 83)
+
+[node name="HunterSpawnA_ReachPad" type="Marker3D" parent="Spawns" groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 75)
+
+[node name="HunterSpawnB_ArcPad" type="Marker3D" parent="Spawns" groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 75)
+
+[node name="HunterSpawnC_VentHall" type="Marker3D" parent="Spawns" groups=["hunter_spawn"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 15)
+
+[node name="V01_HallWest" type="Marker3D" parent="VentSpots" groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73, 0, 11)
+
+[node name="V02_HallEast" type="Marker3D" parent="VentSpots" groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 11)
+
+[node name="V03_HallSouth" type="Marker3D" parent="VentSpots" groups=["vent_spot"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 87, 0, 21)
+
+[node name="Lamp00" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 4.9, 6)
+
+[node name="Lamp01" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 4.9, 6)
+
+[node name="Lamp02" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 4.9, 6)
+
+[node name="Lamp03" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 4.9, 6)
+
+[node name="Lamp04" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 4.9, 18)
+
+[node name="Lamp05" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82, 4.9, 26)
+
+[node name="Lamp06" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 4.9, 18)
+
+[node name="Lamp07" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 106, 4.9, 18)
+
+[node name="Lamp08" parent="PowerLamps" instance=ExtResource("11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115, 4.9, 27)
+
+[node name="Prop_BoxStack00" type="StaticBody3D" parent="CoverProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 49)
+script = ExtResource("12")
+prop_type = 5
+cells = Vector2i(1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverProps/Prop_BoxStack00"]
+
+[node name="Prop_CrateStack01" type="StaticBody3D" parent="CoverProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81, 0, 9)
+script = ExtResource("12")
+prop_type = 6
+cells = Vector2i(1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverProps/Prop_CrateStack01"]
+
+[node name="Prop_Cabinets02" type="StaticBody3D" parent="CoverProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 113, 0, 25)
+script = ExtResource("12")
+prop_type = 4
+cells = Vector2i(1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverProps/Prop_Cabinets02"]
+
+[node name="Prop_PalletStack03" type="StaticBody3D" parent="CoverProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 93, 0, 23)
+script = ExtResource("12")
+prop_type = 7
+cells = Vector2i(1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoverProps/Prop_PalletStack03"]
+
+[node name="Decor000" type="Node3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 7)
+script = ExtResource("13")
+kind = 2
+size = Vector3(10, 0.01, 2)
+
+[node name="Decor001" type="Node3D" parent="Decor"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 63, 0, 16)
+script = ExtResource("13")
+kind = 0
+size = Vector3(4, 1.2, 2)
+
+[node name="Decor002" type="Node3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 92, 0, 31)
+script = ExtResource("13")
+kind = 0
+size = Vector3(4, 1.2, 2)
+
+[node name="Reach_1_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.593, 0, 74.086)
+script = ExtResource("15")
+label_text = "REACH 1.0 m"
+
+[node name="Reach_2_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.584, 0, 73.044)
+script = ExtResource("15")
+label_text = "REACH 2.0 m"
+
+[node name="Reach_2_4m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 72.6)
+script = ExtResource("15")
+label_text = "REACH 2.4 m  (light edge)"
+
+[node name="Reach_3_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.624, 0, 72.066)
+script = ExtResource("15")
+label_text = "REACH 3.0 m"
+
+[node name="Reach_4_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.627, 0, 71.346)
+script = ExtResource("15")
+label_text = "REACH 4.0 m"
+
+[node name="Arc_0" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 73)
+script = ExtResource("15")
+label_text = "ANGLE 0° @ 2 m"
+
+[node name="Arc_30" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0, 73.268)
+script = ExtResource("15")
+label_text = "ANGLE 30° @ 2 m"
+
+[node name="Arc_45" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.414, 0, 73.586)
+script = ExtResource("15")
+label_text = "ANGLE 45° @ 2 m"
+
+[node name="Arc_60" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.732, 0, 74)
+script = ExtResource("15")
+label_text = "ANGLE 60° @ 2 m"
+
+[node name="Arc_80" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.97, 0, 74.653)
+script = ExtResource("15")
+label_text = "ANGLE 80° @ 2 m"
+
+[node name="Arc_180" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 77)
+script = ExtResource("15")
+label_text = "ANGLE 180° @ 2 m"
+
+[node name="Arc_m45" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.586, 0, 73.586)
+script = ExtResource("15")
+label_text = "ANGLE -45° @ 2 m"
+
+[node name="Sight_1_2m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 37.6)
+script = ExtResource("15")
+label_text = "BEHIND 1.2 m WALL"
+
+[node name="Sight_2_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 37.6)
+script = ExtResource("15")
+label_text = "BEHIND 2.0 m WALL"
+
+[node name="Sight_3_4m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 37.6)
+script = ExtResource("15")
+label_text = "BEHIND 3.4 m WALL"
+
+[node name="Sight_4_6m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 37.6)
+script = ExtResource("15")
+label_text = "BEHIND 4.6 m WALL"
+
+[node name="Sight_6_0m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 37.6)
+script = ExtResource("15")
+label_text = "BEHIND 6.0 m WALL"
+
+[node name="Crouched_Cover" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 49)
+script = ExtResource("15")
+label_text = "CROUCHED"
+crouched = true
+sense_readout = true
+
+[node name="Walker" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 59)
+script = ExtResource("15")
+label_text = "WALKER 3.2 m/s"
+track = 1
+track_a = Vector3(8, 0, 59)
+track_b = Vector3(56, 0, 59)
+
+[node name="Runner" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 65)
+script = ExtResource("15")
+label_text = "RUNNER 8.3 m/s"
+track = 2
+track_a = Vector3(8, 0, 65)
+track_b = Vector3(56, 0, 65)
+
+[node name="Corridor2m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69, 0, 46)
+script = ExtResource("15")
+label_text = "IN 2 m CORRIDOR"
+
+[node name="Corridor3m" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 0, 46)
+script = ExtResource("15")
+label_text = "IN 3 m CORRIDOR"
+
+[node name="ZigZagCorner" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 39)
+script = ExtResource("15")
+label_text = "CORNER"
+
+[node name="LowPassage" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 44)
+script = ExtResource("15")
+label_text = "LOW CEILING 4.7 m"
+
+[node name="SmallRoom" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 116, 0, 28)
+script = ExtResource("15")
+label_text = "SMALL ROOM"
+crouched = false
+
+[node name="PillarField" type="Node3D" parent="Dummies"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0, 72)
+script = ExtResource("15")
+label_text = "PILLARS"
+
+[node name="ReachPadRings" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 75)
+script = ExtResource("16")
+mode = 0
+radii = PackedFloat32Array(1, 2, 2.15, 2.4, 3, 3.2, 4)
+angles = PackedFloat32Array(0, 35, -35, 55, -55)
+
+[node name="ArcPadRings" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 75)
+script = ExtResource("16")
+mode = 0
+radii = PackedFloat32Array(2)
+angles = PackedFloat32Array(0, 30, 45, 60, 80, -45, -55, 55, 35, -35)
+
+[node name="FieldGrid" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 16)
+script = ExtResource("16")
+mode = 1
+size = Vector2(48, 28)
+spacing = 4.0
+color = Color(0.75, 0.8, 0.85, 1)
+
+[node name="SprintLane" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 6)
+script = ExtResource("16")
+mode = 2
+length = 44.0
+spacing = 5.0
+color = Color(1, 0.6, 0.2, 1)
+
+[node name="WalkerTrack" type="Node3D" parent="Markings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, 60.2)
+script = ExtResource("16")
+mode = 2
+length = 48.0
+spacing = 4.0
+color = Color(0.5, 0.9, 1, 1)
+
+[node name="RunnerTrack" type="Node3D" parent="Markings"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, 66.2)
+script = ExtResource("16")
+mode = 2
+length = 48.0
+spacing = 4.0
+color = Color(0.5, 0.9, 1, 1)
+
+[node name="Label_Reach" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 68)
+script = ExtResource("16")
+mode = 3
+text = "REACH PAD  (stand on the white ring, face north)"
+height = 3.0
+
+[node name="Label_Arc" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, 68)
+script = ExtResource("16")
+mode = 3
+text = "ARC PAD  (light arc ±55°, heavy ±35°)"
+height = 3.0
+
+[node name="Label_Sight" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 32)
+script = ExtResource("16")
+mode = 3
+text = "SIGHT WALLS 1.2 / 2.0 / 3.4 / 4.6 / 6.0 m  (monster eye 3.96 m)"
+height = 3.0
+
+[node name="Label_Crouch" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 52)
+script = ExtResource("16")
+mode = 3
+text = "CROUCHED DUMMY + COVER  (point-blank sense)"
+height = 3.0
+
+[node name="Label_Tracks" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 62)
+script = ExtResource("16")
+mode = 3
+text = "MOVING DUMMIES: WALK z 59  /  RUN z 65"
+height = 3.0
+
+[node name="Label_Sprint" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, 10)
+script = ExtResource("16")
+mode = 3
+text = "SPRINT LANE -> CRASH WALL  (dash stun number)"
+height = 3.0
+
+[node name="Label_Corridors" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 33)
+script = ExtResource("16")
+mode = 3
+text = "CORRIDORS: 2 m  |  3 m  |  ZIG-ZAG  |  LOW CEILING 4.7 m"
+height = 3.0
+
+[node name="Label_Steps" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 79, 0, 53)
+script = ExtResource("16")
+mode = 3
+text = "STEP 0.4 / STAIRS 0.3-0.6-0.9 / PLATFORM 1.0  (solid - movement is flat)"
+height = 3.0
+
+[node name="Label_Pillars" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0, 66)
+script = ExtResource("16")
+mode = 3
+text = "PILLAR FIELD"
+height = 3.0
+
+[node name="Label_Slalom" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 109, 0, 53)
+script = ExtResource("16")
+mode = 3
+text = "SLALOM"
+height = 3.0
+
+[node name="Label_Hall" type="Node3D" parent="Markings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 90, 0, 26)
+script = ExtResource("16")
+mode = 3
+text = "VENT HALL: 3 ceiling vents, keycard door, boarded room"
+height = 3.0

@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/hunter.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ai/hunter_brain.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/monster_model.tscn" id="4"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.45
+height = 2.0
+
+[sub_resource type="SphereMesh" id="star"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="starmat"]
+shading_mode = 0
+albedo_color = Color(1, 1, 0.3, 1)
+
+[sub_resource type="TorusMesh" id="ring"]
+inner_radius = 0.55
+outer_radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="ringmat"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[node name="Hunter" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="MonsterModel" parent="Model" instance=ExtResource("4")]
+
+[node name="AuraLight" type="SpotLight3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1, 0)
+light_color = Color(1, 0.08, 0.04, 1)
+light_energy = 0.6
+shadow_enabled = true
+spot_range = 1.6
+spot_angle = 68.0
+
+[node name="NightVisionForward" type="SpotLight3D" parent="Model"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.9962, 0.0872, 0, -0.0872, 0.9962, 0, 1.8, -0.3)
+shadow_enabled = true
+spot_range = 28.0
+spot_angle = 55.0
+spot_attenuation = 0.7
+
+[node name="SpeedFx" type="MeshInstance3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+cast_shadow = 0
+mesh = SubResource("ring")
+surface_material_override/0 = SubResource("ringmat")
+
+[node name="StunFx" type="Node3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+
+[node name="Star0" type="MeshInstance3D" parent="StunFx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+mesh = SubResource("star")
+surface_material_override/0 = SubResource("starmat")
+
+[node name="Star1" type="MeshInstance3D" parent="StunFx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 0, 0.476)
+mesh = SubResource("star")
+surface_material_override/0 = SubResource("starmat")
+
+[node name="Star2" type="MeshInstance3D" parent="StunFx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 0, -0.476)
+mesh = SubResource("star")
+surface_material_override/0 = SubResource("starmat")
+
+[node name="NightVision" type="OmniLight3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+shadow_enabled = true
+omni_range = 17.5
+omni_attenuation = 0.6
+
+[node name="Brain" type="Node" parent="."]
+script = ExtResource("2")

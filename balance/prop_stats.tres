@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PropStats" format=3]
+
+[ext_resource type="Script" path="res://balance/prop_stats.gd" id="1_j358w"]
+
+[resource]
+script = ExtResource("1_j358w")
+breaker_time = 8.0
+keycard_pickup_time = 3.0
+hack_time = 22.0
+exit_open_time = 12.0
+keycard_slide_open_time = 0.9
+keycard_slide_close_time = 1.1
+pried_jam_open = 0.85
+exit_rollup_time = 5.0
+exit_strain_lift = 0.25
+door_clear_fraction = 0.8

@@ -1,0 +1,41 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/door.gd" id="1"]
+
+[node name="KeycardDoor" type="StaticBody3D"]
+script = ExtResource("1")
+kind = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Visual" type="MeshInstance3D" parent="Pivot"]
+
+[node name="FaceFront" type="MeshInstance3D" parent="Pivot"]
+
+[node name="FaceBack" type="MeshInstance3D" parent="Pivot"]
+
+[node name="Planks" type="Node3D" parent="Pivot"]
+
+[node name="Lintel" type="MeshInstance3D" parent="Pivot"]
+
+[node name="Header" type="Node3D" parent="Pivot"]
+
+[node name="ReaderFront" type="MeshInstance3D" parent="Pivot"]
+
+[node name="Led" type="MeshInstance3D" parent="Pivot/ReaderFront"]
+
+[node name="Slot" type="MeshInstance3D" parent="Pivot/ReaderFront"]
+
+[node name="ReaderBack" type="MeshInstance3D" parent="Pivot"]
+
+[node name="Led" type="MeshInstance3D" parent="Pivot/ReaderBack"]
+
+[node name="Slot" type="MeshInstance3D" parent="Pivot/ReaderBack"]
+
+[node name="LedGlow" type="OmniLight3D" parent="Pivot"]
+
+[node name="Label" type="Label3D" parent="Pivot"]
+
+[node name="SignBack" type="Label3D" parent="Pivot"]

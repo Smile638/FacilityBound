@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/cover_prop.gd" id="1"]
+
+[node name="LuggagePile" type="StaticBody3D"]
+script = ExtResource("1")
+prop_type = 8
+cells = Vector2i(1, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]

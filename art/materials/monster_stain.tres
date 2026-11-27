@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/monster_bone_albedo.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/monster_bone_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/monster_bone_roughness.png" id="3"]
+
+[resource]
+albedo_color = Color(0.27, 0.22, 0.17, 1)
+albedo_texture = ExtResource("1")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("2")
+metallic_specular = 0.35
+rim_enabled = true
+rim = 0.15
+rim_tint = 0.5
+uv1_scale = Vector3(2.6, 2.6, 2.6)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 2.0

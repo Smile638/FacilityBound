@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="SurvivorStats" format=3]
+
+[ext_resource type="Script" path="res://balance/survivor_stats.gd" id="1_ncikw"]
+
+[resource]
+script = ExtResource("1_ncikw")
+walk_speed = 3.2
+walk_speed_max = 4.5
+max_health = 100.0

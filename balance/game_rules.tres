@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GameRules" format=3]
+
+[ext_resource type="Environment" path="res://art/env_dark.tres" id="1_ame83"]
+[ext_resource type="Environment" path="res://art/env_hunter_nv.tres" id="2_3o2u8"]
+[ext_resource type="Environment" path="res://art/env_powered.tres" id="3_p1crb"]
+[ext_resource type="Environment" path="res://art/env_reveal.tres" id="4_f6seo"]
+[ext_resource type="Script" path="res://balance/game_rules.gd" id="5_6xgva"]
+[ext_resource type="Environment" path="res://art/env_spectate.tres" id="6_rj0vy"]
+
+[resource]
+script = ExtResource("5_6xgva")
+round_time = 1200.0
+hacks_required = 4
+active_panels = 6
+blood_moon_time = 960.0
+blood_moon_lenience = 180.0
+blood_moon_warn = 20.0
+blood_moon_fog_density = 0.32
+blood_moon_fog_color = Color(0.42, 0.02, 0.04, 1)
+blood_moon_volumetric_density = 0.28
+blood_moon_volumetric_albedo = Color(0.35, 0.02, 0.03, 1)
+blood_moon_ambient_energy = 0.02
+blood_moon_exposure = 0.55
+blood_moon_flashlight_scale = 0.22
+blood_moon_view_range = 4.0

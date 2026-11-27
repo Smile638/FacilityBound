@@ -1,0 +1,89 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/survivor.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ai/survivor_brain.gd" id="2"]
+[ext_resource type="Shader" path="res://art/flash_beam.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="beammat"]
+shader = ExtResource("3")
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="body"]
+radius = 0.34
+height = 1.4
+
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.85, 0.7, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="card"]
+size = Vector3(0.3, 0.2, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="cardmat"]
+albedo_color = Color(0.9, 0.85, 0.2, 1)
+emission_enabled = true
+emission = Color(0.9, 0.85, 0.2, 1)
+emission_energy_multiplier = 1.5
+
+[sub_resource type="CylinderMesh" id="torch"]
+top_radius = 0.05
+bottom_radius = 0.04
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="torchmat"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="Survivor" type="CharacterBody3D"]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("body")
+
+[node name="Head" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("head")
+surface_material_override/0 = SubResource("skin")
+
+[node name="KeycardIcon" type="MeshInstance3D" parent="Model"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.36)
+mesh = SubResource("card")
+surface_material_override/0 = SubResource("cardmat")
+
+[node name="Torch" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0.3, 1.2, -0.35)
+mesh = SubResource("torch")
+surface_material_override/0 = SubResource("torchmat")
+
+[node name="Flashlight" type="SpotLight3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 0.9945, 0.1045, 0, -0.1045, 0.9945, 0.3, 1.2, -0.5)
+shadow_enabled = true
+spot_range = 24.0
+spot_angle = 31.0
+spot_attenuation = 0.8
+
+[node name="Beam" type="MeshInstance3D" parent="Model/Flashlight"]
+cast_shadow = 0
+material_override = SubResource("beammat")
+
+[node name="DarkVision" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+omni_range = 4.5
+omni_attenuation = 1.5
+
+[node name="Brain" type="Node" parent="."]
+script = ExtResource("2")

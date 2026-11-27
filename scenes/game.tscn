@@ -1,0 +1,64 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/world.gd" id="1"]
+[ext_resource type="Shader" path="res://art/vignette.gdshader" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/airport.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/game/scent_trail.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/survivor.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/prefabs/hunter.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/ui/debug_overlay.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/game/camera_rig.gd" id="8"]
+[ext_resource type="Environment" path="res://art/env_dark.tres" id="9"]
+
+[sub_resource type="ShaderMaterial" id="vigmat"]
+shader = ExtResource("10")
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Map" parent="." instance=ExtResource("2")]
+
+[node name="ScentTrail" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("3")
+
+[node name="Survivor" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 121)
+
+[node name="Hunter" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101, 0, 45)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="Yaw" type="Node3D" parent="CameraRig"]
+
+[node name="Pitch" type="Node3D" parent="CameraRig/Yaw"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig/Yaw/Pitch"]
+spring_length = 5.5
+margin = 0.2
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig/Yaw/Pitch/SpringArm3D"]
+current = true
+fov = 70.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("9")
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Rect" type="ColorRect" parent="Vignette"]
+material = SubResource("vigmat")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DebugOverlay" type="MeshInstance3D" parent="."]
+script = ExtResource("7")
+
+[node name="HUD" parent="." instance=ExtResource("6")]

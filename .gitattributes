@@ -1,0 +1,7 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Steamworks / GodotSteam native libraries must not be EOL-normalized
+*.dll binary
+*.so binary
+*.dylib binary
